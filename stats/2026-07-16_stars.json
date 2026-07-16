@@ -1,0 +1,94 @@
+{
+  "research_date": "2026-07-16",
+  "video": {
+    "title": "面试官：为什么 Claude Code 放弃了 RAG？",
+    "bv": "BV1pzjy6GEkC",
+    "up": "丁师兄大模型 (mid: 3546618599049530)",
+    "duration_seconds": 279,
+    "duration_minutes": 4.7,
+    "stats": {
+      "view": 35421,
+      "like": 819,
+      "favorite": 1469,
+      "reply": 87
+    },
+    "source_url": "https://b23.tv/hE6UiQq",
+    "based_on": "Boris Cherny (Anthropic Claude Code 工程师) Laten Space podcast, 2025-05-14"
+  },
+  "research_method": "Whisper 转写 (base, zh, prob=1.0) + 5 份 Anthropic 官方 docs 实时抓取",
+  "transcript_segments": 188,
+  "transcript_duration_seconds": 278.8,
+  "sources_used": [
+    {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "chars": 36598,
+      "purpose": "context management 实战"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "chars": 57848,
+      "purpose": "interactive simulation"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/prompt-caching.md",
+      "chars": 27503,
+      "purpose": "API prefix matching"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "chars": 23268,
+      "purpose": "成本优化路径"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "chars": 0,
+      "purpose": "context isolation"
+    }
+  ],
+  "core_findings": {
+    "did_claude_code_drop_rag": true,
+    "what_replaced_it": "Agentic Search (Claude 自身用 grep/glob/find 等 Linux 命令实时搜索代码)",
+    "primary_source": "Boris Cherny (Anthropic Claude Code 工程师) 2025-05 Laten Space podcast",
+    "boris_quote_1": "It outperformed everything by a lot",
+    "boris_quote_2": "Mostly vibes (关于 benchmark)"
+  },
+  "three_reasons_against_rag": {
+    "1_embedding_fails_on_code_identifiers": {
+      "example": "get_user_by_edit vs delete_user_by_edit",
+      "explanation": "Embedding 把'语义相似'等同于'功能相似',对代码标识符失效"
+    },
+    "2_pipeline_cascading_errors": {
+      "math": "5 个环节 × 90% 准确率 = 60% 端到端",
+      "debug_nightmare": "grep 失败原因只有一个,确定性 = 工程价值"
+    },
+    "3_index_staleness": {
+      "problem": "代码仓库变化极快,上午建的索引下午可能过时",
+      "vs_grep": "grep 每次实时搜索,永远最新,无同步问题"
+    }
+  },
+  "architecture_philosophy": {
+    "stateless_design": "Unix 管道 → REST API → Serverless → Claude Code(检索无状态)",
+    "everything_is_the_model": "Anthropic 内部原则 — 让模型本身去驱动决策",
+    "bitter_lesson": "通用方法 + 算力 > 专用方法 + 人工知识"
+  },
+  "what_claude_code_actually_uses": [
+    "prompt caching (API prefix matching)",
+    "paths: rules (路径匹配)",
+    "lazy load skills (450 token desc only)",
+    "subagent context isolation",
+    "/compact (history compression)"
+  ],
+  "tradeoffs_honest": {
+    "token_cost": "高 (几万/次实时执行 vs 几百/次 RAG)",
+    "concept_search_weakness": "模糊概念 grep 不一定能覆盖所有变体",
+    "movements_team_criticism": "曾公开批评 Claude Code 在烧 token",
+    "consensus": "混合方案 (精确 + 向量)"
+  },
+  "interview_framework_5_layers": [
+    "技术事实层 (30%): Boris Cherny 原话 + 事件时间线",
+    "技术原因层 (40%): 3 个核心原因",
+    "架构哲学层 (20%): 无状态 + Everything is the model + Bitter Lesson",
+    "反面思考层 (10%): 代价 + 混合方案共识",
+    "面试表达金句 (贯穿): 5 大表述含金量"
+  ]
+}
